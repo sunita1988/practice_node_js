@@ -1,0 +1,12 @@
+{
+  "name": "nodejs-github-actions-practice",
+  "version": "1.0.0",
+  "description": "A small Node.js app for GitHub Actions CI/CD practice",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "lint": "node --check src/server.js && node --check test/server.test.js"
+  },
+  "engines": { "node": ">=20" }
+}
