@@ -1,0 +1,23 @@
+name: first workflow test
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch: 
+jobs:
+  build:
+    runs-on: ubuntu-slim
+    steps:
+      - name: checkout git repo
+        uses: actions/checkout@v7
+      - name: set up node js
+        uses: actions/setup-node@v7
+        with: 
+          node-version: '22'
+      - name: install node js
+        run: npm install
+      
+    
+  
+  
