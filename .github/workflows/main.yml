@@ -6,12 +6,12 @@ on:
     branches: ["main"]
   workflow_dispatch: 
   
-permissions:
-  contents: read
-  security-events: write
 jobs:
   build:
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - name: checkout git repo
         uses: actions/checkout@v7
