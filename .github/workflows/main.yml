@@ -11,6 +11,35 @@ jobs:
     steps:
       - name: checkout git repo
         uses: actions/checkout@v7
+        name: first workflow test
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch: 
+jobs:
+  build:
+    runs-on: ubuntu-slim
+    steps:
+      - name: checkout git repo
+        uses: actions/checkout@v7
+      - name: set up node js
+        uses: actions/setup-node@v7
+        with: 
+          node-version: '22'
+      - name: install node js
+        run: npm install
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+        languages: ${{ matrix.language }}
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+        category: "/language:${{ matrix.language }}"
       - name: set up node js
         uses: actions/setup-node@v7
         with: 
