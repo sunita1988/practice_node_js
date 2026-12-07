@@ -22,6 +22,7 @@ jobs:
       - name: install node js
         run: npm install
       - name: Initialize CodeQL
+        if: github.ref == 'refs/heads/main'
         uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
