@@ -12,6 +12,12 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    strategy:
+      fail-fast: false
+    matrix:
+    # Specify the languages you want to analyze
+    language: ['javascript-typescript']
+    node-version: [20]
     steps:
       - name: checkout git repo
         uses: actions/checkout@v7
@@ -36,6 +42,13 @@ jobs:
           node-version: '22'
       - name: install node js
         run: npm install
+      - name: Cache Dependencies
+      uses: actions/cache@v5
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-node-${{ matrix.node-version }}-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: | 
+            ${{ runner.os }}-node-${{ matrix.node-version }}-
       
     
   
