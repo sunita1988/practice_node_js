@@ -39,7 +39,7 @@ jobs:
       - name: set up node js
         uses: actions/setup-node@v7
         with: 
-          node-version: '22'
+          node-version: matrix.node-version
       - name: install node js
         run: npm install
       - name: Cache Dependencies
